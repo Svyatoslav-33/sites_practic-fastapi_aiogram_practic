@@ -1,12 +1,18 @@
 from aiogram import Bot, Dispatcher
 from aiogram.enums import ParseMode
 from aiogram.fsm.storage.memory import MemoryStorage
+from aiogram.client.default import DefaultBotProperties
 
 from app.core.config import settings
 
-# Создаем бота с токеном из настроек
-bot = Bot(token=settings.BOT_TOKEN, parse_mode=ParseMode.HTML)
+bot = (
+    Bot(
+        token=settings.BOT_TOKEN,
+        default=DefaultBotProperties(parse_mode=ParseMode.HTML),
+    )
+    if settings.BOT_TOKEN
+    else None
+)
 
-# Создаем диспетчер с хранилищем в памяти
 storage = MemoryStorage()
 dp = Dispatcher(storage=storage)

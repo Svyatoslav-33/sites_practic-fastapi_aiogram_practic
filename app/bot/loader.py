@@ -3,6 +3,7 @@ from aiogram.enums import ParseMode
 from aiogram.fsm.storage.memory import MemoryStorage
 from aiogram.client.default import DefaultBotProperties
 
+from app.bot.handlers import router as bot_router
 from app.core.config import settings
 
 bot = (
@@ -16,3 +17,4 @@ bot = (
 
 storage = MemoryStorage()
 dp = Dispatcher(storage=storage)
+dp.include_router(bot_router)
